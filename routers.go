@@ -26,6 +26,12 @@ func routers(h *handler) *chi.Mux {
 	r.Get("/login", h.loginView)
 	r.Get("/callback", handleError(h.callback))
 
+	r.Route("/admin", func(ar chi.Router) {
+		ar.Use(h.requireSuperUser)
+		ar.Get("/", handleError(h.adminView))
+		ar.Post("/revoke-sessions", handleError(h.adminRevokeSessions))
+	})
+
 	r.Get("/badge.svg", h.badge)
 
 	r.Get("/", handleError(h.indexView))

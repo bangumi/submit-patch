@@ -74,6 +74,14 @@ templ header(title string, user *view.CurrentUser) {
 		</div>
 		<div class="col">
 			if user.UserID != 0 {
+				if user.SuperUser() {
+					<a
+						href="/admin"
+						class="link-underline link-underline-opacity-0 float-end me-3"
+					>
+						<h3>管理后台</h3>
+					</a>
+				}
 				if user.AllowEdit() {
 					<a
 						href={ templ.SafeURL(fmt.Sprintf("/review/%d", user.UserID)) }
