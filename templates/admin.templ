@@ -1,0 +1,37 @@
+package templates
+
+import "app/session"
+
+templ Admin(user *session.Session, csrfToken string) {
+	@Layout(
+		"管理后台",
+		templ.NopComponent,
+		templ.Join(
+			header("管理后台", user),
+			adminRevokeSessions(csrfToken),
+		),
+	)
+}
+
+templ adminRevokeSessions(csrfToken string) {
+	<div class="row mt-4">
+		<div class="col">
+			<div class="card border-danger">
+				<div class="card-body">
+					<h5 class="card-title">注销所有会话</h5>
+					<p class="card-text">
+						从 Redis 删除所有已登录用户的 session。所有用户（包括你自己）都会被登出，需要重新登录。
+					</p>
+					<form
+						method="post"
+						action="/admin/revoke-sessions"
+						onsubmit="return confirm('确定要注销所有会话吗？此操作不可撤销。')"
+					>
+						<input type="hidden" name="x-csrf-token" value={ csrfToken }/>
+						<button type="submit" class="btn btn-danger">注销所有会话</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+}
