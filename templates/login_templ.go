@@ -28,6 +28,7 @@ func Login() templ.Component {
 		ctx = templ.ClearChildren(ctx)
 		templ_7745c5c3_Err = Layout(
 			"login",
+			nil,
 			Empty(),
 			loginContent(),
 		).Render(ctx, templ_7745c5c3_Buffer)

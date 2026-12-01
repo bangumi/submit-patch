@@ -12,6 +12,7 @@ import (
 templ UserSubjectList(r *http.Request, user view.User, data view.SubjectPatchList) {
 	@Layout(
 		data.Title,
+		data.Session,
 		subjectListHead(),
 		templ.Join(
 			header(data.Title, data.Session),
@@ -26,6 +27,7 @@ templ UserSubjectList(r *http.Request, user view.User, data view.SubjectPatchLis
 templ UserEpisodeList(r *http.Request, user view.User, data view.EpisodePatchList) {
 	@Layout(
 		data.Title,
+		data.Session,
 		subjectListHead(),
 		templ.Join(
 			header(data.Title, data.Session),
@@ -40,6 +42,7 @@ templ UserEpisodeList(r *http.Request, user view.User, data view.EpisodePatchLis
 templ UserCharacterList(r *http.Request, user view.User, data view.CharacterPatchList) {
 	@Layout(
 		data.Title,
+		data.Session,
 		subjectListHead(),
 		templ.Join(
 			header(data.Title, data.Session),
@@ -54,6 +57,7 @@ templ UserCharacterList(r *http.Request, user view.User, data view.CharacterPatc
 templ UserPersonList(r *http.Request, user view.User, data view.PersonPatchList) {
 	@Layout(
 		data.Title,
+		data.Session,
 		subjectListHead(),
 		templ.Join(
 			header(data.Title, data.Session),

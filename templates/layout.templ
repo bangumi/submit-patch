@@ -11,7 +11,7 @@ templ Hello(name string) {
 templ Empty() {
 }
 
-templ Layout(title string, head templ.Component, content templ.Component) {
+templ Layout(title string, user *view.CurrentUser, head templ.Component, content templ.Component) {
 	<!DOCTYPE html>
 	<html lang="zh">
 		<head>
@@ -31,6 +31,7 @@ templ Layout(title string, head templ.Component, content templ.Component) {
 		<body>
 			<div class="container mt-2">
 				@content
+				@footer(user)
 			</div>
 		</body>
 	</html>
@@ -74,14 +75,6 @@ templ header(title string, user *view.CurrentUser) {
 		</div>
 		<div class="col">
 			if user.UserID != 0 {
-				if user.SuperUser() {
-					<a
-						href="/admin"
-						class="link-underline link-underline-opacity-0 float-end me-3"
-					>
-						<h3>管理后台</h3>
-					</a>
-				}
 				if user.AllowEdit() {
 					<a
 						href={ templ.SafeURL(fmt.Sprintf("/review/%d", user.UserID)) }
@@ -103,6 +96,18 @@ templ header(title string, user *view.CurrentUser) {
 		</div>
 		<hr/>
 	</div>
+}
+
+templ footer(user *view.CurrentUser) {
+	if user != nil && user.UserID != 0 && user.SuperUser() {
+		<footer class="row mt-4 mb-3">
+			<div class="col text-center">
+				<a href="/admin" class="link-secondary link-underline link-underline-opacity-0">
+					管理后台
+				</a>
+			</div>
+		</footer>
+	}
 }
 
 templ composeComponents(a templ.Component, b templ.Component) {

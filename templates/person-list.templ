@@ -11,6 +11,7 @@ import (
 templ PersonPatchList(r *http.Request, data view.PersonPatchList) {
 	@Layout(
 		data.Title,
+		data.Session,
 		personListHead(),
 		templ.Join(
 			header(data.Title, data.Session),

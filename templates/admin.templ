@@ -5,6 +5,7 @@ import "app/session"
 templ Admin(user *session.Session, csrfToken string) {
 	@Layout(
 		"管理后台",
+		user,
 		templ.NopComponent,
 		templ.Join(
 			header("管理后台", user),

@@ -11,6 +11,7 @@ import (
 templ SubjectPatchList(r *http.Request, data view.SubjectPatchList) {
 	@Layout(
 		data.Title,
+		data.Session,
 		subjectListHead(),
 		templ.Join(
 			header(data.Title, data.Session),

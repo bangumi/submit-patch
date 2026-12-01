@@ -37,6 +37,7 @@ func UserSubjectList(r *http.Request, user view.User, data view.SubjectPatchList
 		ctx = templ.ClearChildren(ctx)
 		templ_7745c5c3_Err = Layout(
 			data.Title,
+			data.Session,
 			subjectListHead(),
 			templ.Join(
 				header(data.Title, data.Session),
@@ -72,6 +73,7 @@ func UserEpisodeList(r *http.Request, user view.User, data view.EpisodePatchList
 		ctx = templ.ClearChildren(ctx)
 		templ_7745c5c3_Err = Layout(
 			data.Title,
+			data.Session,
 			subjectListHead(),
 			templ.Join(
 				header(data.Title, data.Session),
@@ -107,6 +109,7 @@ func UserCharacterList(r *http.Request, user view.User, data view.CharacterPatch
 		ctx = templ.ClearChildren(ctx)
 		templ_7745c5c3_Err = Layout(
 			data.Title,
+			data.Session,
 			subjectListHead(),
 			templ.Join(
 				header(data.Title, data.Session),
@@ -142,6 +145,7 @@ func UserPersonList(r *http.Request, user view.User, data view.PersonPatchList) 
 		ctx = templ.ClearChildren(ctx)
 		templ_7745c5c3_Err = Layout(
 			data.Title,
+			data.Session,
 			subjectListHead(),
 			templ.Join(
 				header(data.Title, data.Session),
@@ -182,7 +186,7 @@ func userHomepage(r *http.Request, user view.User, s *view.CurrentUser, patchTyp
 		var templ_7745c5c3_Var6 string
 		templ_7745c5c3_Var6, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL(fmt.Sprintf("https://bgm.tv/user/%d", user.ID))).ResolveURL(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `user-page.templ`, Line: 71, Col: 74}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `user-page.templ`, Line: 75, Col: 74}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 		if templ_7745c5c3_Err != nil {
@@ -195,7 +199,7 @@ func userHomepage(r *http.Request, user view.User, s *view.CurrentUser, patchTyp
 		var templ_7745c5c3_Var7 string
 		templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(fmt.Sprintf("https://bgm.tv/user/%d", user.ID))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `user-page.templ`, Line: 73, Col: 53}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `user-page.templ`, Line: 77, Col: 53}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
 		if templ_7745c5c3_Err != nil {
@@ -213,7 +217,7 @@ func userHomepage(r *http.Request, user view.User, s *view.CurrentUser, patchTyp
 			var templ_7745c5c3_Var8 string
 			templ_7745c5c3_Var8, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL(fmt.Sprintf("/api/reject-user-patches/%d", user.ID))).ResolveURL(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `user-page.templ`, Line: 82, Col: 80}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `user-page.templ`, Line: 86, Col: 80}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var8)
 			if templ_7745c5c3_Err != nil {
@@ -226,7 +230,7 @@ func userHomepage(r *http.Request, user view.User, s *view.CurrentUser, patchTyp
 			var templ_7745c5c3_Var9 string
 			templ_7745c5c3_Var9, templ_7745c5c3_Err = templruntime.NewAttributeExpression(csrf.GetToken(r)).Resolve(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `user-page.templ`, Line: 87, Col: 70}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `user-page.templ`, Line: 91, Col: 70}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var9)
 			if templ_7745c5c3_Err != nil {
@@ -239,7 +243,7 @@ func userHomepage(r *http.Request, user view.User, s *view.CurrentUser, patchTyp
 			var templ_7745c5c3_Var10 string
 			templ_7745c5c3_Var10, templ_7745c5c3_Err = templruntime.NewAttributeExpression(patchType).Resolve(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `user-page.templ`, Line: 88, Col: 55}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `user-page.templ`, Line: 92, Col: 55}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var10)
 			if templ_7745c5c3_Err != nil {
@@ -252,7 +256,7 @@ func userHomepage(r *http.Request, user view.User, s *view.CurrentUser, patchTyp
 			var templ_7745c5c3_Var11 string
 			templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(patchType)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `user-page.templ`, Line: 97, Col: 48}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `user-page.templ`, Line: 101, Col: 48}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
 			if templ_7745c5c3_Err != nil {

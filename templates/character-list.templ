@@ -11,6 +11,7 @@ import (
 templ CharacterPatchList(r *http.Request, data view.CharacterPatchList) {
 	@Layout(
 		data.Title,
+		data.Session,
 		characterListHead(),
 		templ.Join(
 			header(data.Title, data.Session),
